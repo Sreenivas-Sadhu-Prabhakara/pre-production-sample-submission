@@ -1,0 +1,17 @@
+# the built binary
+/pre-production-sample-submission
+/pre-production-sample-submission.exe
+
+# the register — these are somebody's buyer comments and approvals, never commit them
+*-data.json
+*-data.json.tmp-*
+
+# scratch space used while building
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

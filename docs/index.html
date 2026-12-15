@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Pre-Production Sample Submission &amp; Approval Tracker · Open MSME</title>
+<meta name="description" content="A free, single-binary sample register for garment export merchandisers and sampling rooms: proto, fit, SMS, size-set, PP, TOP and red-seal samples, every version, every AWB, every buyer comment and approval — with an approval that binds to a sample version and a red seal that is the only thing releasing bulk.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Sample Submission &amp; Approval <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Garment export &amp; sampling rooms · India and the Philippines</p>
+    <h1>Pre-production sample submission and approval tracker</h1>
+    <p class="lede">An order dies in the sample stage. Proto, fit, SMS, size-set, PP, TOP and red-seal samples go back and forth over email with versions, comments and courier AWBs, and nobody can say which sample is pending whose approval. This keeps the whole run on one register per order — and refuses to let a board say "approved" about a sample the buyer has not seen.</p>
+    <div class="who">
+      <span class="pill">Merchandisers, sampling rooms, buying-house liaison</span>
+      <span class="pill reg">Append-only · hash-chained · no outbound connection</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The two facts the whole tool is built on</h2>
+
+    <p><strong>An approval belongs to a sample VERSION, never to a sample type.</strong> This is the mistake that destroys an order. v2 of the fit sample was approved. A comment came in, v3 was made and couriered. A board that still says <em>fit sample: approved</em> is releasing work against a garment the buyer has not seen. In this tool the approval is recorded against the version it was given on; the stage's own standing is <em>derived</em> from the highest logged version and from nothing else. The moment v3 is logged, the fit sample stops reading as approved — and the board says, in words, that v2's approval is superseded by v3 and does not cover it.</p>
+
+    <p><strong>The red seal releases bulk, so it is treated as the gate it is.</strong> Bulk cutting against an unapproved sample is a loss nobody recovers. The red seal here is an explicit entry, recorded against one version, with the reference it arrived on. It is never inferred. No number of approvals adds up to it; a green seal is not it; a sample type called "red-seal sample" reading approved is not it either, because the seal is a decision somebody made and not a stage somebody passed. And it stops releasing bulk the moment a newer version of that sample is logged, or the style is revised — both of which mean the sealed garment is no longer the garment being cut.</p>
+
+    <h2>What it does</h2>
+
+    <p><strong>A register per order.</strong> Open an order with the buyer, the buying house, the PO, the style reference and the ship date, and tick the sample plan — which of proto, fit, SMS, size-set, PP, red-seal, TOP, shipment, test and photo samples this buyer asks for on this style. Then every fact goes on as an entry: a version logged, a dispatch with its courier and AWB, a receipt, a handover, a buyer comment, a decision.</p>
+
+    <p><strong>Three states a board usually confuses.</strong> A required sample with nothing logged is a <em>blocker</em>. A sample nobody asked for is <em>nothing</em>. A sample dropped by buyer agreement is <em>waived, with the reason on the record</em>. An empty row and a cleared row look identical on most boards and only one of them is good news, so this tool keeps them apart and will not let a stage be removed from the plan — dropping one is a waiver entry with a reason, never a deletion.</p>
+
+    <p><strong>Ageing that says whose court the ball is in.</strong> Time waiting on the buyer is not the sampling room's delay, and chasing the right party is the merchandiser's whole job. Each version carries a custody timeline built from its own entries: with the sampling room, with the courier, with the buying house, with the buyer, with a test lab. Ageing accrues against whoever is actually holding it, pauses and resumes on each handover, and the board shows the elapsed total <em>and</em> the split, so nobody can hide inside the aggregate. Twenty-nine days is a crisis if twenty of them are ours and a chase-up if twenty of them are theirs.</p>
+
+    <p><strong>A register that stands up in a claim.</strong> Buyer comments and approvals are the evidence in a chargeback or a claim, so the register is append-only: no edit path, no delete path, no back-dating. A correction is a new entry that names the one it supersedes, both stay visible, and the superseded one is struck through rather than hidden — that something was corrected, and when, is part of the evidence. Two dates sit on every entry: the date it happened, which the buyer's mail or the courier manifest carries, and the moment it was recorded here, which is this tool's own clock and cannot be supplied from a form.</p>
+
+    <p><strong>Every status names its source.</strong> No bare chip. Each line says which version it came from, which party is holding it, and the date it was derived from — <code>Fit sample v3: awaiting the buyer — received by the buying house, dated 2026-11-11. With the buyer for 34 day(s) of 39 elapsed.</code></p>
+
+    <h2>Who it's for</h2>
+    <p>Garment export merchandisers and sampling rooms serving overseas buyers and buying houses, in <strong>India</strong> and the <strong>Philippines</strong>. The units where one merchandiser runs six to twelve styles at once, the sample room sits upstairs, and the record of what the buyer approved lives in a mail thread that nobody can search in a hurry.</p>
+    <p>It is equally for the person who inherits an order halfway through and has to answer, before cutting starts, one question: <em>what exactly are we allowed to cut, and who said so?</em></p>
+
+    <h2>A worked example</h2>
+    <p>Northwind Apparel, PO-4471, style NW-2210, 6,000 pieces, ships 15 March. The plan is proto, fit, size-set, PP, red-seal and TOP.</p>
+    <pre>1 Oct   fit v1 logged           2 days in the sampling room
+ 3 Oct   dispatched DHL 771001    courier
+ 7 Oct   received by the buyer    the buyer's clock starts
+12 Oct   revise and resubmit      buyer mail 12 Oct — sleeve 1cm short
+18 Oct   fit v2 logged
+19 Oct   dispatched DHL 771002
+23 Oct   received by the buyer
+28 Oct   APPROVED, green seal     buyer mail 28 Oct
+
+         board: Fit sample v2: approved. Decided — nobody is holding it after 10 day(s).
+
+ 3 Nov   buyer comment            pocket 5mm across
+ 6 Nov   fit v3 logged
+ 7 Nov   dispatched FedEx 889003
+11 Nov   received by the buying house
+
+         board: Fit sample v3: awaiting the buyer — received by the buying
+                house, dated 2026-11-11. With the buyer for 34 day(s) of 39
+                elapsed. An earlier version was approved (v2) and is superseded
+                by v3 — that approval does not cover v3.</pre>
+
+    <p>That last block is the whole point. The fit sample is <em>not</em> approved, and the board says so in words, naming the version, the party and the date — even though an approval for the fit sample exists and is still on the record.</p>
+
+    <p>Now the PP sample. It goes out, comes back sealed on 1 December against the sealed sample card, and the gate opens:</p>
+    <pre>BULK IS RELEASED
+Released by the red seal on Pre-production (PP) sample v1, sealed 2026-12-01
+(sealed sample card NW-2210 signed 1 Dec), recorded in entry e16. This releases
+bulk for style NW-2210 at revision 1 and for nothing else.</pre>
+
+    <p>On 5 December the buyer changes the collar interlining. A style revision goes on the register, and the gate closes again:</p>
+    <pre>BULK IS NOT RELEASED
+The red seal on this order does not cover the sample now in play.
+
+Why bulk is not released
+ · The red seal was given against style revision 1. The order is now at
+   revision 2 (revised 2026-12-05: buyer changed the collar interlining), so
+   the sealed sample is not the garment being cut.</pre>
+
+    <h2>The rules it implements</h2>
+
+    <p><strong>There is no statute here, and the tool does not pretend there is.</strong> Sample submission and approval in garment export is governed by the buyer's own sampling manual, the purchase contract and the buying house's procedure — not by any law of India or the Philippines. So the rules below are <em>this tool's stated rules</em>, written down so you can check them against your own buyer's manual, and no regulation, section number or form number is cited anywhere in this tool.</p>
+
+    <table class="breakdown">
+      <thead><tr><th>Rule</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>An approval binds to a version</td><td>A decision is recorded against one sample version. A stage's status is derived from its highest logged version. An approval on an earlier version stays on the record, is listed, and is named as superseded — and never makes the stage read as approved.</td></tr>
+        <tr><td>Only a red seal releases bulk</td><td>Recorded explicitly, against one version, with the reference it came on. Never inferred from an approval, a green seal, or a "red-seal sample" stage reading approved. Void once a newer version of that sample is logged, or the style is revised.</td></tr>
+        <tr><td>Required ≠ submitted ≠ not submitted</td><td>Three distinct states, plus "waived with a reason" and "not on the plan". A required stage with nothing logged is a blocker and says so in words.</td></tr>
+        <tr><td>A stage is never quietly dropped</td><td>Sample types can be added to the plan, never removed. Dropping one is a waiver entry that requires a reason; the board shows the reason.</td></tr>
+        <tr><td>Ageing is accrued against the holder</td><td>Custody legs built from the entries: sampling room, courier, buying house, buyer, test lab. Pauses and resumes on handover. Both the elapsed total and the per-party split are shown.</td></tr>
+        <tr><td>No dates means no ageing</td><td>A version with no dated entry reports that its ageing cannot be worked out, and says plainly that this is not nought days. A sample logged and never dispatched reads "logged, not submitted" and blocks.</td></tr>
+        <tr><td>The register is append-only</td><td>No edit, no delete. A correction is a new entry naming the one it supersedes; both are kept and the superseded one is struck through.</td></tr>
+        <tr><td>Recording time ≠ asserted date</td><td>The date the event happened is yours to assert and may be in the past. The moment it was recorded is this tool's clock and cannot be set from a form. A future event date is refused.</td></tr>
+        <tr><td>A version's history moves forward</td><td>An entry dated before the last entry on the same version is refused, so a comment cannot be dated before the dispatch it answers and ageing cannot run backwards.</td></tr>
+        <tr><td>Nothing is decided that was never sent</td><td>A comment or a decision against a version that never left the sampling room is refused. An approval with no submission behind it is not a fact.</td></tr>
+        <tr><td>Two AWBs are one version</td><td>A lost parcel remade and resent is a second dispatch on the same version. Both AWBs are kept, the submit date is the first dispatch, and the courier days are not counted twice.</td></tr>
+        <tr><td>Every vocabulary is parsed</td><td>Sample types, parties, verdicts, seals and event kinds are validated in the Go package. A form sending something unrecognised is refused, never stored as whatever text arrived.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Tamper-evidence, and exactly what it is worth</h2>
+    <p>Each entry hashes the previous entry's hash together with its own content, under a tagged canonical form (<code>sample-event-v1</code>), and the tool re-walks the chain on every read. If somebody edits the data file by hand — improves the wording of a buyer comment before sending it on in a claim, or removes an awkward entry — the chain breaks and the tool names the entry number where it broke and refuses to call the register verified. There is a test that proves it by editing a serialised entry.</p>
+    <p>That is the whole of the claim, and it is worth stating what it is not. It detects editing in place; it does not stop somebody who deliberately re-writes the chain from end to end with the tool's own code. The real evidence in a dispute is the buyer's own email, the courier's tracking record and the signed sample card. This register's value is that it points at them, in order, with the dates intact.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+git clone https://github.com/Sreenivas-Sadhu-Prabhakara/pre-production-sample-submission.git
+cd pre-production-sample-submission
+go build -o sample-tracker .
+
+# run it — it opens on the loopback address only
+./sample-tracker
+# → http://127.0.0.1:8080
+
+# a different port, and a register kept where your backups already run
+./sample-tracker -addr 127.0.0.1:9100 -data ~/Documents/sampling/nw-register.json</pre>
+    <p>Everything is in that one JSON file, written atomically and readable by your account alone. The tool makes <strong>no outbound network connection of any kind</strong>: no telemetry, no update check, no mail, no link to any buyer's portal. Nothing you type leaves the machine.</p>
+
+    <h2>The rest of the textile set</h2>
+    <p>This tool is deliberately narrow: pre-production sample submission and approval, and nothing else. Its siblings in Open MSME cover the neighbouring jobs, and none of them duplicates another's logic:</p>
+    <ul>
+      <li><strong>Lab-Dip Approval Tracker</strong> — the colour cycle that runs before and beside this one: Pantone standards, trial recipes, CIELAB readings and which recipe got approved.<br><code>https://sreenivas-sadhu-prabhakara.github.io/lab-dip-approval-tracker/</code></li>
+      <li><strong>Apparel Export Document Pack Generator</strong> — once bulk ships: proforma invoice, commercial invoice and packing list computed from one record.<br><code>https://sreenivas-sadhu-prabhakara.github.io/apparel-export-document-pack-generator/</code></li>
+      <li><strong>Boutique Measurement &amp; Fitting Memory</strong> — the same fitting problem at the other end of the trade: a tailor's own customers rather than an overseas buyer.<br><code>https://sreenivas-sadhu-prabhakara.github.io/boutique-measurement-fitting-memory/</code></li>
+    </ul>
+
+    <h2>Scope and accuracy — what it does NOT do</h2>
+    <div class="note">
+      <p><strong>It knows only what you typed in.</strong> A sample you did not log cannot appear. A date typed wrongly stays wrong. An approval nobody recorded does not exist as far as the board is concerned, and that is deliberate: the board's job is to show the state of the record, not to guess at the state of the world.</p>
+      <p><strong>It is not connected to anything.</strong> It does not read your mail, it does not track a courier, it does not talk to a buyer's portal or a PLM system, and it sends nothing anywhere. Dispatch dates, AWBs, receipts and comments are entered by the person who has them.</p>
+      <p><strong>It is not a decision.</strong> The board reports what the register says. Whether to cut is a commercial judgement made by people with the contract in front of them. The tool will tell you plainly that bulk is not released and why; it cannot tell you that cutting anyway is or is not the right call on a particular order.</p>
+      <p><strong>It does not hold images.</strong> No photographs of samples, no scanned comment sheets, no tech packs. Each entry carries a <em>reference</em> — the buyer's mail subject, the seal card number, the comment-sheet number — pointing at where the thing itself is kept.</p>
+      <p><strong>It cites no regulation, because there is none to cite.</strong> Sample approval is contractual, not statutory. The rules in the table above are this tool's own, written out so you can hold them against your buyer's sampling manual and change what does not match. Nothing here is legal advice and nothing here makes anyone compliant with anything.</p>
+      <p><strong>It is one machine's register.</strong> The data file is local. Two people on two machines have two registers; there is no sync, and this tool will never pretend otherwise. If several people record entries, they share one file on one machine or one shared folder, and only one of them has it open at a time.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* Pre-production sample tracker — the few components the shared kit does not
+   carry: the bulk-release verdict panel, the sample-type rows, the ageing
+   split bar and the struck-through trail. Everything is built from the kit's
+   own tokens so light and dark both work without a second set of colours. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 8px; font-size: .98rem; }
+.panel p.hint, .panel .hint { font-size: .85rem; color: var(--ink-3); max-width: 76ch; }
+.panel > p.hint { margin: 0 0 14px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+.orderline { display: grid; grid-template-columns: 1fr 190px; gap: 14px; align-items: end; margin: 22px 0 0; }
+.orderline .field { margin: 0; }
+
+/* ── the bulk gate ── */
+.gate { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+  background: var(--surface-2); }
+.gate.no { border-left: 4px solid var(--bad); }
+.gate.yes { border-left: 4px solid var(--ok); }
+.gate .verdict { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 8px; }
+.gate.no .verdict { color: var(--bad); }
+.gate.yes .verdict { color: var(--ok); }
+.gate .basis { font-size: .92rem; color: var(--ink-2); margin: 0; max-width: 84ch; }
+.gate ul { margin: 12px 0 0; padding-left: 20px; }
+.gate li { font-size: .9rem; color: var(--ink-2); margin: 0 0 7px; max-width: 84ch; }
+.gate h4 { font-size: .74rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--ink-3); margin: 16px 0 2px; }
+.gate .seal { font-family: var(--mono); font-size: .78rem; color: var(--ink-3); margin-top: 10px; }
+
+/* ── counts strip ── */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 110px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c.red { border-left: 3px solid var(--bad); }
+.counts .c.red .n { color: var(--bad); }
+.counts .c.amber { border-left: 3px solid var(--warn); }
+.counts .c.amber .n { color: var(--warn); }
+.counts .c.green { border-left: 3px solid var(--ok); }
+.counts .c.green .n { color: var(--ok); }
+
+/* ── status chip ── */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.red { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.red::before { background: var(--bad); }
+.chip.amber { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.amber::before { background: var(--warn); }
+.chip.green { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.chip.green::before { background: var(--ok); }
+.chip.grey::before { background: var(--line-2); }
+
+/* ── a sample type row ── */
+.srow { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 14px 16px; margin: 0 0 10px; }
+.srow.blocking { border-left: 3px solid var(--bad); }
+.srow.clear { border-left: 3px solid var(--ok); }
+.srow .head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.srow .name { font-weight: 700; font-size: .98rem; }
+.srow .what { font-size: .8rem; color: var(--ink-3); flex: 1 1 100%; margin-top: 2px; }
+.srow .statement { font-size: .9rem; color: var(--ink-2); margin: 9px 0 0; max-width: 90ch; }
+.srow .vers { margin: 10px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.srow .ver { font-family: var(--mono); font-size: .76rem; color: var(--ink-3);
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.srow .ver.strand { color: var(--warn); }
+.srow .ver b { color: var(--ink-2); }
+
+/* ── ageing split ── */
+.age { margin: 10px 0 0; }
+.age .bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden;
+  background: var(--surface-2); border: 1px solid var(--line); }
+.age .bar span { display: block; height: 100%; }
+.age .bar .ours { background: var(--warn); }
+.age .bar .transit { background: var(--line-2); }
+.age .bar .theirs { background: var(--accent); }
+.age .key { font-size: .74rem; color: var(--ink-3); margin: 5px 0 0; font-variant-numeric: tabular-nums; }
+.age .key b { color: var(--ink-2); font-weight: 700; }
+.age .nodate { font-size: .82rem; color: var(--bad); margin: 6px 0 0; }
+
+/* ── the trail ── */
+.trail { display: flex; flex-direction: column; gap: 0; }
+.trail .t { border-bottom: 1px solid var(--line); padding: 10px 2px; font-size: .88rem; }
+.trail .t:last-child { border-bottom: 0; }
+.trail .t .meta { font-family: var(--mono); font-size: .72rem; color: var(--ink-3);
+  display: flex; gap: 10px; flex-wrap: wrap; }
+.trail .t .body { color: var(--ink-2); margin-top: 3px; }
+.trail .t.dead .body { text-decoration: line-through; color: var(--ink-3); }
+.trail .t.dead { background: color-mix(in srgb, var(--warn) 6%, transparent); }
+.trail .t .corr { font-size: .76rem; color: var(--warn); margin-top: 3px; }
+
+/* ── orders list ── */
+.olist { display: flex; flex-direction: column; gap: 10px; }
+.orow { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: 13px 15px; cursor: pointer; text-align: left; width: 100%; font: inherit; color: inherit; }
+.orow:hover { border-color: var(--accent); }
+.orow.no { border-left: 3px solid var(--bad); }
+.orow.yes { border-left: 3px solid var(--ok); }
+.orow .top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.orow .who { font-weight: 700; }
+.orow .sub { font-size: .8rem; color: var(--ink-3); }
+.orow .line { font-size: .86rem; color: var(--ink-2); margin-top: 6px; max-width: 90ch; }
+.orow.active { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ── chain banner ── */
+.chainbox { font-size: .85rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-3); }
+.chainbox.broken { border-left: 3px solid var(--bad); color: var(--bad); }
+.chainbox code { font-family: var(--mono); font-size: .78rem; word-break: break-all; }
+
+/* ── sample plan checkboxes ── */
+.plan { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 14px 0; }
+.plan legend { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); padding: 0 6px; }
+.plan .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px; }
+.plan label { display: flex; gap: 8px; align-items: flex-start; font-size: .86rem; color: var(--ink-2); }
+.plan input { margin-top: 3px; }
+
+textarea { width: 100%; background: transparent; border: 0; color: inherit; font: inherit; resize: vertical; }
+
+@media (max-width: 680px) {
+  .orderline { grid-template-columns: 1fr; }
+  .row2 { grid-template-columns: 1fr; }
+}

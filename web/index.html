@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Pre-Production Sample Submission &amp; Approval Tracker · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Sample Submission &amp; Approval <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Garment export &amp; sampling rooms · India and the Philippines</p>
+    <h1>Pre-production sample submission and approval tracker</h1>
+    <p class="lede">Proto, fit, SMS, size-set, PP, TOP — every sample type, every version of it, every AWB it went out on and every comment it came back with, on one register per order. An approval belongs to a <strong>version</strong>, never to a sample type. The <strong>red seal</strong> is the only thing that releases bulk.</p>
+    <div class="who">
+      <span class="pill">Merchandisers, sampling rooms, buying-house liaison</span>
+      <span class="pill reg">Append-only · hash-chained · nothing leaves this machine</span>
+    </div>
+  </section>
+
+  <div class="orderline">
+    <div class="field">
+      <label for="order">Order <span class="hint">buyer · PO · style</span></label>
+      <select id="order"></select>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or read the board back as it stood</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="bulk" aria-pressed="true">May we cut?</button>
+    <button type="button" data-tab="board" aria-pressed="false">Sample board</button>
+    <button type="button" data-tab="entry" aria-pressed="false">Log an entry</button>
+    <button type="button" data-tab="trail" aria-pressed="false">Register trail</button>
+    <button type="button" data-tab="orders" aria-pressed="false">All orders</button>
+    <button type="button" data-tab="setup" aria-pressed="false">Orders &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── bulk gate ───────── -->
+  <section class="card panel" id="panel-bulk">
+    <h2>Is bulk released on this order?</h2>
+    <div id="bulk-answer"></div>
+    <p class="note">Bulk is released by an explicit <strong>red seal recorded against one sample version</strong> and by nothing else. An approved fit sample is not a red seal. An approved PP sample is not a red seal. A green seal is not a red seal. A sample type called "red-seal sample" reading approved is not a red seal either — the seal is a decision somebody made, not a stage somebody passed. The seal stops releasing bulk the moment a newer version of that sample is logged, or the style is revised.</p>
+  </section>
+
+  <!-- ───────── sample board ───────── -->
+  <section class="card panel" id="panel-board" hidden>
+    <h2>Sample board</h2>
+    <div class="counts" id="board-counts"></div>
+    <div id="board-chain"></div>
+    <h3 class="sub">What is blocking this order</h3>
+    <div id="board-blockers"></div>
+    <h3 class="sub">Every sample type on this order</h3>
+    <div id="board-types"></div>
+    <p class="note">Each row names the version its status came from, whose court the sample is in, and the date the status was derived from. A required sample with nothing logged is a <strong>blocker</strong>, not a clear row: an empty row and a cleared row look alike on a board and only one of them is good news. Ageing shows the elapsed days and how they divide between the sampling room, the courier and the buyer's side.</p>
+  </section>
+
+  <!-- ───────── entry form ───────── -->
+  <section class="card panel" id="panel-entry" hidden>
+    <h2>Log an entry</h2>
+    <p class="hint">Every fact goes on the register as an entry and stays there. There is no edit and no delete: a mistake is corrected by a new entry that names the one it replaces, and both are kept.</p>
+    <form id="entry-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="e-kind">What happened</label>
+          <select id="e-kind" required></select>
+        </div>
+        <div class="field">
+          <label for="e-on">Date it happened <span class="hint">the date on the manifest or the buyer's mail</span></label>
+          <div class="inp"><input type="date" id="e-on"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field" id="f-type">
+          <label for="e-type">Sample type</label>
+          <select id="e-type"></select>
+        </div>
+        <div class="field" id="f-version">
+          <label for="e-version">Version <span class="hint">leave blank for the next / latest</span></label>
+          <div class="inp"><input type="number" id="e-version" min="1" step="1"></div>
+        </div>
+      </div>
+      <div class="row2" id="f-courier" hidden>
+        <div class="field">
+          <label for="e-courier">Courier</label>
+          <div class="inp"><input type="text" id="e-courier" maxlength="60" placeholder="DHL, FedEx, hand carried"></div>
+        </div>
+        <div class="field">
+          <label for="e-awb">AWB / docket</label>
+          <div class="inp"><input type="text" id="e-awb" maxlength="60"></div>
+        </div>
+      </div>
+      <div class="field" id="f-party" hidden>
+        <label for="e-party">Who holds it now</label>
+        <select id="e-party"></select>
+      </div>
+      <div class="row2" id="f-decision" hidden>
+        <div class="field">
+          <label for="e-verdict">Verdict</label>
+          <select id="e-verdict"></select>
+        </div>
+        <div class="field">
+          <label for="e-seal">Seal <span class="hint">the red seal releases bulk</span></label>
+          <select id="e-seal"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="e-reference">Reference <span class="hint">the buyer's mail, the seal card, the comment sheet — this is the evidence</span></label>
+        <div class="inp"><input type="text" id="e-reference" maxlength="120"></div>
+      </div>
+      <div class="field">
+        <label for="e-note">Note</label>
+        <div class="inp"><textarea id="e-note" rows="3" maxlength="600"></textarea></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="e-author">Recorded by</label>
+          <div class="inp"><input type="text" id="e-author" maxlength="60"></div>
+        </div>
+        <div class="field">
+          <label for="e-supersedes">Correcting an earlier entry <span class="hint">optional — needs a note saying what was wrong</span></label>
+          <select id="e-supersedes"></select>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn" type="submit">Append to the register</button>
+      </div>
+    </form>
+    <p class="note" id="entry-hint"></p>
+  </section>
+
+  <!-- ───────── trail ───────── -->
+  <section class="card panel" id="panel-trail" hidden>
+    <h2>The register, in the order it was written</h2>
+    <div id="trail-chain"></div>
+    <div id="trail-rows"></div>
+    <p class="note">Two dates sit on every entry: <strong>the date it happened</strong>, which the buyer's mail or the courier manifest carries, and <strong>the moment it was recorded here</strong>, which is this tool's own clock and cannot be supplied or back-dated. In a claim the gap between the two is itself information. Corrections are struck through and the entry that replaced them is named.</p>
+  </section>
+
+  <!-- ───────── all orders ───────── -->
+  <section class="card panel" id="panel-orders" hidden>
+    <h2>All orders, trouble first</h2>
+    <div id="orders-rows"></div>
+    <p class="note">Orders whose register does not verify come first, then orders with blockers, then the nearest ship date. Each line says plainly whether bulk is released.</p>
+  </section>
+
+  <!-- ───────── setup ───────── -->
+  <section class="card panel" id="panel-setup" hidden>
+    <h2>Open an order</h2>
+    <form id="order-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="o-buyer">Buyer</label>
+          <div class="inp"><input type="text" id="o-buyer" maxlength="80" required></div>
+        </div>
+        <div class="field">
+          <label for="o-house">Buying house <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="o-house" maxlength="80"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-po">PO number</label>
+          <div class="inp"><input type="text" id="o-po" maxlength="60"></div>
+        </div>
+        <div class="field">
+          <label for="o-style">Style reference</label>
+          <div class="inp"><input type="text" id="o-style" maxlength="60" required></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-stylename">Style description</label>
+          <div class="inp"><input type="text" id="o-stylename" maxlength="120"></div>
+        </div>
+        <div class="field">
+          <label for="o-season">Season</label>
+          <div class="inp"><input type="text" id="o-season" maxlength="40"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="o-pieces">Order quantity, pieces</label>
+          <div class="inp"><input type="number" id="o-pieces" min="0" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="o-ship">Ship date</label>
+          <div class="inp"><input type="date" id="o-ship"></div>
+        </div>
+      </div>
+      <fieldset class="plan">
+        <legend>Sample plan — which samples this buyer asks for</legend>
+        <div id="o-required"></div>
+        <p class="hint">A stage can be added later. It can never be quietly removed: dropping one is a <strong>waiver</strong> entry with a reason, so the board cannot read a dropped sample as one that was never needed.</p>
+      </fieldset>
+      <div class="btnrow">
+        <button class="btn" type="submit">Open the order</button>
+      </div>
+    </form>
+
+    <h3 class="sub">This order's header</h3>
+    <div id="order-edit"></div>
+
+    <h3 class="sub">Settings</h3>
+    <div class="field">
+      <label for="s-author">Entries are signed by <span class="hint">the name that goes on each entry unless you override it</span></label>
+      <div class="inp"><input type="text" id="s-author" maxlength="60"></div>
+    </div>
+    <div class="btnrow"><button class="btn" type="button" id="s-save">Save</button></div>
+
+    <h3 class="sub">Your data</h3>
+    <p class="note" id="setup-data"></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
